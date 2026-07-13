@@ -1,0 +1,29 @@
+##################################################
+# Backend ASP.NET Framework
+##################################################
+
+Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/.vs/
+Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/bin/
+Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/obj/
+
+##################################################
+# Frontend Angular
+##################################################
+
+Frontend (Angular)/CRUD-Project/node_modules/
+Frontend (Angular)/CRUD-Project/.angular/
+Frontend (Angular)/CRUD-Project/.vscode/
+Frontend (Angular)/CRUD-Project/dist/
+
+##################################################
+# Logs
+##################################################
+
+*.log
+
+##################################################
+# Windows
+##################################################
+
+Thumbs.db
+Desktop.ini
