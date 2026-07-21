@@ -1,0 +1,204 @@
+<main class="contenedor">
+  <header>
+    <p class="etiqueta">Gestión empresarial</p>
+    <h1>Gestión de empleados</h1>
+    <p>Crea, consulta, actualiza y elimina empleados.</p>
+  </header>
+
+  <section class="panel">
+    <h2>
+      {{ editandoId === null
+        ? 'Nuevo empleado'
+        : 'Editar empleado' }}
+    </h2>
+
+    <form
+      [formGroup]="formulario"
+      (ngSubmit)="guardar()"
+    >
+      <div class="campo">
+        <label for="nombre">Nombre completo</label>
+
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+        >
+
+        <small
+          class="error"
+          *ngIf="
+            formulario.controls.nombre.touched &&
+            formulario.controls.nombre.invalid
+          "
+        >
+          El nombre es obligatorio.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+
+        <input
+          id="correo"
+          type="email"
+          formControlName="correo"
+        >
+
+        <small
+          class="error"
+          *ngIf="
+            formulario.controls.correo.touched &&
+            formulario.controls.correo.invalid
+          "
+        >
+          Ingresa un correo válido.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="cargo">Cargo</label>
+
+        <input
+          id="cargo"
+          type="text"
+          formControlName="cargo"
+        >
+
+        <small
+          class="error"
+          *ngIf="
+            formulario.controls.cargo.touched &&
+            formulario.controls.cargo.invalid
+          "
+        >
+          El cargo es obligatorio.
+        </small>
+      </div>
+
+      <div class="campo">
+        <label for="fechaIngreso">Fecha de ingreso</label>
+
+        <input
+          id="fechaIngreso"
+          type="date"
+          formControlName="fechaIngreso"
+        >
+
+        <small
+          class="error"
+          *ngIf="
+            formulario.controls.fechaIngreso.touched &&
+            formulario.controls.fechaIngreso.invalid
+          "
+        >
+          La fecha es obligatoria.
+        </small>
+      </div>
+
+      <div class="acciones-formulario">
+        <button
+          type="submit"
+          [disabled]="guardando"
+        >
+          {{ guardando
+            ? 'Guardando...'
+            : editandoId === null
+              ? 'Crear empleado'
+              : 'Guardar cambios' }}
+        </button>
+
+        <button
+          *ngIf="editandoId !== null"
+          type="button"
+          class="secundario"
+          (click)="cancelarEdicion()"
+        >
+          Cancelar edición
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <p class="mensaje exito" *ngIf="mensajeExito">
+    {{ mensajeExito }}
+    <button type="button" class="cerrar-mensaje" (click)="limpiarMensajes()" aria-label="Cerrar mensaje">×</button>
+  </p>
+
+  <p class="mensaje error" *ngIf="mensajeError">
+    {{ mensajeError }}
+    <button type="button" class="cerrar-mensaje" (click)="limpiarMensajes()" aria-label="Cerrar mensaje">×</button>
+  </p>
+
+  <section class="panel">
+    <div class="encabezado-listado">
+      <h2>Empleados</h2>
+      <div class="controles-listado">
+        <span>{{ empleados.length }} registrados</span>
+        <button type="button" class="secundario" (click)="cargarEmpleados()" [disabled]="cargando || guardando || eliminandoId !== null">
+          {{ cargando ? 'Actualizando...' : 'Actualizar listado' }}
+        </button>
+      </div>
+    </div>
+
+    <p *ngIf="cargando">Cargando empleados...</p>
+
+    <div class="estado-error" *ngIf="!cargando && cargaFallida">
+      <p>No se pudo obtener el listado.</p>
+      <button type="button" (click)="cargarEmpleados()">Reintentar</button>
+    </div>
+
+    <p *ngIf="!cargando && !cargaFallida && empleados.length === 0">
+      Todavía no hay empleados registrados.
+    </p>
+
+    <div
+      class="tabla-contenedor"
+      *ngIf="!cargando && !cargaFallida && empleados.length > 0"
+    >
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Cargo</th>
+            <th>Fecha de ingreso</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let empleado of empleados">
+            <td>{{ empleado.nombre }}</td>
+            <td>{{ empleado.correo }}</td>
+            <td>{{ empleado.cargo }}</td>
+            <td>
+              {{ empleado.fechaIngreso | date:'dd/MM/yyyy' }}
+            </td>
+            <td class="acciones-tabla">
+              <button
+                type="button"
+                class="editar"
+                [disabled]="guardando || eliminandoId !== null"
+                (click)="editar(empleado)"
+              >
+                Editar
+              </button>
+
+              <button
+                type="button"
+                class="eliminar"
+                [disabled]="guardando || eliminandoId !== null"
+                (click)="eliminar(empleado)"
+              >
+                {{ eliminandoId === empleado.id
+                  ? 'Eliminando...'
+                  : 'Eliminar' }}
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
