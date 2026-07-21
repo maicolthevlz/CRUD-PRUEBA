@@ -1,29 +1,61 @@
-##################################################
-# Backend ASP.NET Framework
-##################################################
+# --- Visual Studio / .NET Framework ---
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+Backend/packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.csproj.user
+*.DotSettings.user
 
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/.vs/
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/bin/
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/obj/
+# --- Angular / Node.js ---
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/coverage/
+Frontend/tmp/
+Frontend/out-tsc/
+npm-debug.log*
+yarn-error.log*
+yarn-debug.log*
+.pnpm-debug.log*
 
-##################################################
-# Frontend Angular
-##################################################
+# --- Local databases ---
+*.mdf
+*.ldf
+*.sdf
 
-Frontend (Angular)/CRUD-Project/node_modules/
-Frontend (Angular)/CRUD-Project/.angular/
-Frontend (Angular)/CRUD-Project/.vscode/
-Frontend (Angular)/CRUD-Project/dist/
-
-##################################################
-# Logs
-##################################################
-
-*.log
-
-##################################################
-# Windows
-##################################################
-
+# --- OS files ---
+.DS_Store
 Thumbs.db
 Desktop.ini
+ehthumbs.db
+*.lnk
+
+# --- Editors ---
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Environment and secrets ---
+.env
+.env.local
+.env.*.local
+*.pem
+secrets.*
+
+# --- Temporary files ---
+*.tmp
+*.temp
+*.log
+~$*
+*.bak
+*.backup
+
+# --- Test results ---
+TestResults/
