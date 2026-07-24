@@ -1,0 +1,10 @@
+.tabla-empleados {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.tabla-empleados th,
+.tabla-empleados td {
+  padding: 8px;
+  text-align: left;
+}

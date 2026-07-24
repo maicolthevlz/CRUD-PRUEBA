@@ -1,29 +1,40 @@
-##################################################
-# Backend ASP.NET Framework
-##################################################
+# =========================
+# Visual Studio / .NET
+# =========================
+.vs/
+bin/
+obj/
+packages/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/.vs/
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/bin/
-Backend (ASP.NET Framework 4.8 Web API)/WebApplication1/WebApplication1/obj/
+# Bases de datos locales
+*.mdf
+*.ldf
 
-##################################################
-# Frontend Angular
-##################################################
-
-Frontend (Angular)/CRUD-Project/node_modules/
-Frontend (Angular)/CRUD-Project/.angular/
-Frontend (Angular)/CRUD-Project/.vscode/
-Frontend (Angular)/CRUD-Project/dist/
-
-##################################################
-# Logs
-##################################################
-
+# Archivos temporales
+*.tmp
 *.log
 
-##################################################
-# Windows
-##################################################
+# =========================
+# Angular / Node
+# =========================
+node_modules/
+dist/
+.angular/
+coverage/
 
+# Variables de entorno
+.env
+.env.*
+
+# Sistema operativo
+.DS_Store
 Thumbs.db
-Desktop.ini
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
